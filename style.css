@@ -1,0 +1,426 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #190d19, #4a1837, #a33e70);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.heart {
+    font-size: 75px;
+    margin-bottom: 25px;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 20px #ff70ad);
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: #ffd6e7;
+    text-shadow: 0 0 20px #ff70ad;
+    max-width: 800px;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-top: 20px;
+    color: #ffe8f1;
+    max-width: 600px;
+}
+
+.subtitle {
+    color: #ffc0dc;
+}
+
+button {
+    margin-top: 35px;
+    padding: 16px 32px;
+    border: 1px solid #ffc0dc;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #d63384, #ff75ae);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff70ad;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 40px #ff70ad;
+}
+
+#message {
+    min-height: 60vh;
+    padding: 100px 20px;
+    background: rgba(20, 5, 20, 0.35);
+}
+
+h2 {
+    color: #ffd6e7;
+    font-size: 2rem;
+    text-shadow: 0 0 15px #ff70ad;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* SECRET PASSWORD SCREEN */
+
+.lock-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #190d19, #4a1837, #a33e70);
+}
+
+.lock-screen h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    margin-bottom: 15px;
+}
+
+#passwordForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+}
+
+#password {
+    width: 100%;
+    padding: 18px;
+    margin-top: 30px;
+    border: 2px solid #ff91bd;
+    border-radius: 15px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 12px;
+    box-shadow: 0 0 20px rgba(255, 112, 173, 0.4);
+}
+
+#password::placeholder {
+    color: #ffc0dc;
+}
+
+#errorMessage {
+    color: #ffd6e7;
+    font-size: 14px;
+    min-height: 25px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* FLOATING HEART ANIMATION */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -60px;
+    color: #ff9bc5;
+    font-size: 25px;
+    opacity: 0;
+    text-shadow: 0 0 15px #ff70ad;
+    animation: floatHeart 12s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 18%;
+    animation-delay: 2s;
+    font-size: 35px;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 32%;
+    animation-delay: 4s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 45%;
+    animation-delay: 1s;
+    font-size: 40px;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 60%;
+    animation-delay: 5s;
+}
+
+.floating-hearts span:nth-child(6) {
+    left: 73%;
+    animation-delay: 3s;
+    font-size: 32px;
+}
+
+.floating-hearts span:nth-child(7) {
+    left: 85%;
+    animation-delay: 6s;
+}
+
+.floating-hearts span:nth-child(8) {
+    left: 95%;
+    animation-delay: 7s;
+    font-size: 38px;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* KEEP WEBSITE CONTENT ABOVE HEARTS */
+
+.lock-screen,
+.welcome,
+#message {
+    position: relative;
+    z-index: 1;
+}
+
+/* PREMIUM SCREEN TRANSITIONS */
+
+.lock-screen {
+    animation: screenAppear 1.2s ease forwards;
+}
+
+.welcome[hidden],
+#message[hidden] {
+    display: none !important;
+}
+
+.welcome:not([hidden]) {
+    animation: screenAppear 1.8s ease forwards;
+}
+
+#message:not([hidden]) {
+    animation: screenAppear 2s ease forwards;
+}
+
+@keyframes screenAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ALYAH'S PERSONAL LOVE LETTER */
+
+#message {
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.love-card {
+    width: 100%;
+    max-width: 700px;
+    padding: 45px 30px;
+    border: 1px solid rgba(255, 190, 220, 0.5);
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.13),
+        rgba(255, 160, 200, 0.06)
+    );
+    backdrop-filter: blur(15px);
+    box-shadow:
+        0 0 30px rgba(255, 105, 180, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.04);
+}
+
+.card-heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px #ff70ad);
+    animation: heartbeat 1.8s infinite;
+}
+
+.love-card h2 {
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    color: #ffd6e7;
+    margin-bottom: 25px;
+}
+
+.love-card p {
+    margin: 20px auto;
+    line-height: 2;
+    font-size: 1.05rem;
+    color: #ffe8f1;
+}
+
+.love-card .final-message {
+    margin-top: 35px;
+    font-size: 1.6rem;
+    color: #ffb5d2;
+    text-shadow: 0 0 15px #ff70ad;
+}
+
+.love-card .signature {
+    margin-top: 30px;
+    color: #ffc0dc;
+    font-style: italic;
+}
+
+/* MIDNIGHT MAGIC MUSIC PLAYER */
+
+#music-section {
+    display: none;
+    padding: 80px 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+#music-section:not([hidden]) {
+    display: flex;
+}
+
+.music-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px 25px;
+    border: 1px solid rgba(255, 190, 220, 0.5);
+    border-radius: 30px;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.13),
+        rgba(255, 120, 180, 0.08)
+    );
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 35px rgba(255, 105, 180, 0.25);
+}
+
+.music-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.music-card h2 {
+    color: #ffd6e7;
+    font-size: 2rem;
+}
+
+.music-dedication {
+    font-size: 15px;
+    color: #ffc0dc;
+    margin-bottom: 25px;
+}
+
+.album-art {
+    width: 210px;
+    height: 210px;
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 25px;
+    font-size: 85px;
+    background: linear-gradient(135deg, #7e2454, #ff80b5);
+    border: 2px solid #ffc0dc;
+    box-shadow: 0 0 35px rgba(255, 105, 180, 0.5);
+}
+
+.music-card h3 {
+    color: white;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+.artist-name {
+    color: #ffc0dc;
+    margin-top: 8px;
+}
+
+.music-card audio {
+    width: 100%;
+    margin-top: 25px;
+    accent-color: #e75491;
+}
+
+.music-footer {
+    font-size: 13px;
+    color: #ffd6e7;
+    margin-top: 25px;
+}

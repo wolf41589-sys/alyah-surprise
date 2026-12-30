@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3b102b">
+    <title>Alyah's World ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FLOATING HEARTS -->
+    <div class="floating-hearts" aria-hidden="true">
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+    </div>
+
+
+    <!-- PASSWORD SCREEN -->
+    <main class="lock-screen" id="lockScreen">
+
+        <div class="heart">💗</div>
+
+        <p class="eyebrow">A PRIVATE LITTLE SURPRISE</p>
+
+        <h1>A Little Secret Awaits...</h1>
+
+        <p>Some surprises are meant for special people.</p>
+        <p>Enter your four-digit secret code to continue.</p>
+
+        <form id="passwordForm">
+
+            <input
+                type="password"
+                id="password"
+                maxlength="4"
+                inputmode="numeric"
+                pattern="[0-9]{4}"
+                placeholder="••••"
+                aria-label="Four-digit password"
+                required
+            >
+
+            <button type="submit">
+                Unlock My Surprise 🔐
+            </button>
+
+        </form>
+
+        <p id="errorMessage" role="alert"></p>
+
+    </main>
+
+
+    <!-- WELCOME SCREEN -->
+    <main class="welcome" id="surprise" hidden>
+
+        <div class="heart">💗</div>
+
+        <p class="eyebrow">A WORLD MADE JUST FOR YOU</p>
+
+        <h1>Welcome to Your World, Alyah</h1>
+
+        <p>
+            Somewhere between a thousand stars
+            and a million dreams, there's you.
+        </p>
+
+        <p class="subtitle">
+            A little surprise, created with love,
+            just for you.
+        </p>
+
+        <button onclick="showSection('message')">
+            Open Your Surprise ✨
+        </button>
+
+    </main>
+
+
+    <!-- PERSONAL MESSAGE -->
+    <section id="message" hidden>
+
+        <div class="love-card">
+
+            <div class="card-heart">💖</div>
+
+            <p class="eyebrow">A MESSAGE FROM THE HEART</p>
+
+            <h2>Dear Alyah...</h2>
+
+            <p>
+                If I could give you one thing in this world,
+                it would be the ability to see yourself
+                through my eyes.
+            </p>
+
+            <p>
+                Then you would understand how special,
+                beautiful and important you are.
+            </p>
+
+            <p>
+                Distance may separate places,
+                but it cannot erase the beautiful moments
+                and memories we share.
+            </p>
+
+            <p>
+                As another year begins, I hope it brings you
+                happiness, peace, endless smiles and beautiful dreams.
+            </p>
+
+            <h2 class="final-message">
+                You are one of my favourite parts of this story. ❤️
+            </h2>
+
+            <p class="signature">
+                Made especially for you, Alyah. 🌹
+            </p>
+
+            <button onclick="showSection('music-section')">
+                There's Something More 🎧
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MUSIC SECTION -->
+    <section id="music-section" hidden>
+
+        <div class="music-card">
+
+            <div class="music-icon">🎧</div>
+
+            <p class="eyebrow">A MELODY FOR YOU</p>
+
+            <h2>Our Little Melody</h2>
+
+            <p class="music-dedication">
+                A song made especially for you, Alyah.
+            </p>
+
+            <div class="album-art">💗</div>
+
+            <h3>MIDNIGHT MAGIC</h3>
+
+            <p class="artist-name">
+                A special song for Alyah
+            </p>
+
+            <!-- MUSIC PLAYER -->
+            <audio
+                id="loveSong"
+                controls
+                preload="auto"
+                playsinline
+            >
+                <source
+                   src="./music/MIDNIGHT%20MAGIC.mp3"
+                    type="audio/mpeg"
+                >
+
+                Your browser does not support audio playback.
+            </audio>
+
+            <p id="audioStatus" class="music-footer">
+                Press play to listen to your song. 🎵
+            </p>
+
+            <button onclick="showSection('final-dedication')">
+                One Last Surprise 💝
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL NEW YEAR DEDICATION -->
+    <section id="final-dedication" hidden>
+
+        <div class="dedication-card">
+
+            <div class="dedication-heart">💖</div>
+
+            <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+
+            <h2>To More Beautiful Moments</h2>
+
+            <p>
+                Alyah, as we step into 2027,
+                I hope life gives you every reason to smile.
+            </p>
+
+            <p>
+                May your dreams grow bigger,
+                your happiness shine brighter,
+                and your days be filled with beautiful surprises.
+            </p>
+
+            <p>
+                Thank you for being part of my story.
+                I hope this new chapter gives us
+                even more memories to treasure.
+            </p>
+
+            <div class="dedication-divider">✦ ♡ ✦</div>
+
+            <h1>Happy New Year, Alyah!</h1>
+
+            <p class="final-signature">
+                Made with love, just for you. 🌹
+            </p>
+
+            <button onclick="showSection('surprise')">
+                Experience It Again ♡
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // AVAILABLE SECTIONS
+        const sections = [
+            "surprise",
+            "message",
+            "music-section",
+            "final-dedication"
+        ];
+
+
+        // PASSWORD UNLOCK
+        document
+            .getElementById("passwordForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const enteredPassword =
+                    document.getElementById("password").value;
+
+                if (enteredPassword === "2011") {
+
+                    document.getElementById("lockScreen").hidden = true;
+
+                    document.getElementById("errorMessage").textContent = "";
+
+                    showSection("surprise");
+
+                } else {
+
+                    document.getElementById("errorMessage").textContent =
+                        "Oops! That's not the secret code. Try again 💗";
+
+                    document.getElementById("password").value = "";
+
+                }
+
+            });
+
+
+        // NAVIGATION BETWEEN SURPRISE SCREENS
+        function showSection(sectionId) {
+
+            if (!sections.includes(sectionId)) {
+                return;
+            }
+
+            sections.forEach(function(id) {
+
+                const section = document.getElementById(id);
+
+                section.hidden = id !== sectionId;
+
+            });
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // MUSIC PLAYER
+        const loveSong = document.getElementById("loveSong");
+
+        const audioStatus = document.getElementById("audioStatus");
+
+
+        // SHOW PLAYBACK ERRORS
+        loveSong.addEventListener("error", function() {
+
+            audioStatus.textContent =
+                "The song could not be loaded. Please check the music file.";
+
+        });
+
+
+        // WHEN MUSIC STARTS
+        loveSong.addEventListener("playing", function() {
+
+            audioStatus.textContent =
+                "MIDNIGHT MAGIC is playing. ❤️";
+
+        });
+
+
+        // WHEN MUSIC IS PAUSED
+        loveSong.addEventListener("pause", function() {
+
+            if (!loveSong.ended) {
+
+                audioStatus.textContent =
+                    "Music paused. Press play to continue.";
+
+            }
+
+        });
+
+
+        // WHEN MUSIC FINISHES
+        loveSong.addEventListener("ended", function() {
+
+            audioStatus.textContent =
+                "Hope you enjoyed your melody, Alyah. 💗";
+
+        });
+
+    </script>
+
+</body>
+</html>
